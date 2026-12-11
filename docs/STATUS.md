@@ -1,9 +1,8 @@
-# Project status — what is shipped, what was removed, what must change
+# Project status — what is shipped
 
-The source of truth for what the app does **in the store build**, and for what has to be updated
-before that changes. Keep it current: a PR that ships or removes a feature updates this file in
-the same change. Store copy lives in [store-listing.md](store-listing.md); the release
-process in [release.md](release.md).
+The source of truth for what the app does **in the store build**. Keep it current: a PR that
+ships or removes a feature updates this file in the same change. Store copy lives in
+[store-listing.md](store-listing.md); the release process in [release.md](release.md).
 
 ## Shipped (v1)
 
@@ -14,36 +13,27 @@ process in [release.md](release.md).
 - **Chapters** — jump between topics
 - **Bookmarks / resume** — bookmark an episode or a timestamped moment with a note; pick up where
   you left off
-- **Player** — stream audio or video, with archive.org as the audio fallback
+- **Player** — stream audio or video, with archive.org as the audio fallback. Whenever YouTube is
+  the source, its player is shown on screen at full size, in Audio mode as well as in Video mode.
 - **Offline downloads** — audio for every episode, video where an archive.org video exists
 - **Light / dark themes + RTL** — full right-to-left Persian interface
 - **Deep links** — Universal Links (iOS) / App Links (Android)
 - **Coin flip** — opened from a visible, labelled button at the end of Settings → About. That
-  button is its only entry point, on purpose: it must never be gated behind a hidden gesture
-  again (the old four-taps-on-the-version trigger was rejected under Guideline 5.6).
+  button is its only entry point.
 - **Website + content pipeline** — with a CI drift guard against stale derived content
 
 Since v1.1.0 the layout also adapts to iPad and large Android tablets / foldables: content sits in
 a centred, max-width column (see `src/theme/responsive.ts`) instead of stretching edge to edge.
 
-## Not in the app (removed)
+## Accounts, backend and data
 
-**Login and community features** — GitHub sign-in, comments, questions, cloud bookmark sync, and
-the Supabase backend behind them.
-
-They used to ship switched off behind a `communityEnabled` flag. Apple rejected that under
-Guideline 5.6 (hidden features), so the code was deleted: it is not in the repository's app source
-and not in the compiled bundle. There are no feature flags in the app.
-
-In every build there is therefore:
+The app has no login and no accounts. In every build there is:
 
 - **NO** sign-in UI
 - **NO** account creation
 - **NO** Supabase client or any other backend SDK
 - **NO** user data collected
-
-What was removed, where it is in git history, and how to bring it back is in
-[COMMUNITY_FEATURES.md](COMMUNITY_FEATURES.md).
+- **NO** feature flags
 
 ## Store compliance snapshot (v1)
 
@@ -65,23 +55,3 @@ What was removed, where it is in git history, and how to bring it back is in
   sheet.
 - **MCP server** — expose the podcast corpus (episodes, transcripts, glossary, search) as an
   MCP server wrapping `content/`, so agents can query the show without the app.
-
-## If community features come back, you MUST do this in the same release
-
-Do not ship a build that contains the community code until every item below is done. The full
-list, with the steps, is in [COMMUNITY_FEATURES.md](COMMUNITY_FEATURES.md).
-
-- [ ] **(a) In-app Account Deletion** — required by Apple guideline 5.1.1(v) and by Google Play.
-- [ ] **(b) Login options including Sign in with Apple** (Apple guideline 4.8), alongside
-      GitHub / Google.
-- [ ] **(c) User-generated content safeguards** (Apple guideline 1.2) — terms acceptance, content
-      filtering, report abuse, block user, published contact.
-- [ ] **(d) Privacy declarations** — flip the Apple App Privacy labels and the Play Data Safety
-      form to declare the collected data: email + user id via Supabase, linked to identity.
-- [ ] **(e) Age rating** — re-review it (user-generated content changes the answers).
-
-The code must be either in the build and visible to App Review, or not in the build at all. Never
-ship it switched off behind a flag, a remote config or an over-the-air update (guideline 5.6).
-
-Then update this file and [store-listing.md](store-listing.md) (the "App Privacy / Data Safety"
-line) to match.

@@ -68,11 +68,7 @@ jest.mock('@/player/artwork', () => ({
 /** Both video surfaces, as markers: the tests only ask whether one is shown. */
 jest.mock('@/components/YoutubeSurface', () => {
   const { View } = jest.requireActual<typeof import('react-native')>('react-native');
-  return {
-    YoutubeSurface: ({ hidden }: { hidden?: boolean }) => (
-      <View testID={hidden ? 'youtube-audio' : 'youtube-video'} />
-    ),
-  };
+  return { YoutubeSurface: () => <View testID="youtube-video" /> };
 });
 jest.mock('@/components/LocalVideoSurface', () => {
   const { View } = jest.requireActual<typeof import('react-native')>('react-native');
@@ -328,7 +324,6 @@ describe('the episode screen', () => {
     await act(async () => loadEpisode(s03e06, { mode: 'video', autoplay: true }));
     expect(screen.queryByTestId('youtube-video')).toBeNull();
     expect(screen.queryByTestId('local-video')).toBeNull();
-    expect(screen.queryByTestId('youtube-audio')).toBeNull();
     expect(screen.getByTestId('episode-title')).toBeTruthy();
 
     await fireEvent.press(screen.getByTestId('download-button'));
@@ -354,5 +349,28 @@ describe('the episode screen', () => {
     await fireEvent.press(screen.getByText(translate('en', 'video')));
     expect(usePlayback.getState().mode).toBe('video');
     expect(screen.getByTestId('youtube-video')).toBeTruthy();
+  });
+
+  it('no audio file to stream: Audio mode shows the YouTube player too', async () => {
+    // YouTube is the only source of this episode's sound, so its player is on
+    // screen — the same surface as in Video mode, never a collapsed one.
+    const { audioUrl, archiveAudioUrl } = special;
+    special.audioUrl = undefined;
+    special.archiveAudioUrl = undefined;
+    try {
+      params({ id: special.id });
+      await render(<EpisodeRoute />);
+      expect(usePlayback.getState()).toMatchObject({
+        episodeId: special.id,
+        mode: 'audio',
+        engine: 'youtube',
+      });
+      expect(screen.getByTestId('youtube-video')).toBeTruthy();
+      expect(screen.queryByTestId('episode-title')).toBeNull();
+      expect(screen.getByTestId('play-toggle')).toBeTruthy();
+    } finally {
+      special.audioUrl = audioUrl;
+      special.archiveAudioUrl = archiveAudioUrl;
+    }
   });
 });

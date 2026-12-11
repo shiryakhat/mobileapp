@@ -98,10 +98,7 @@ Project status — what is shipped and what is planned — is tracked in
 [docs/STATUS.md](docs/STATUS.md). The store listing copy is in
 [docs/store-listing.md](docs/store-listing.md).
 
-The app has no login and no community features. Comments, questions, cloud bookmark sync, GitHub
-sign-in and the Supabase backend were removed from the codebase for App Store compliance; what was
-removed and what must ship together before it can return is in
-[docs/COMMUNITY_FEATURES.md](docs/COMMUNITY_FEATURES.md).
+The app has no login, no accounts and no backend, and it collects no user data.
 
 ## Quick start
 
@@ -147,8 +144,7 @@ src/
   theme/, i18n/       design tokens + responsive layout, FA/EN dictionaries
 site/               shiryakhat.app landing site + privacy policy (GitHub Pages)
 docs/               add-episode.md, updating-content.md (content runbooks), release.md,
-                    STATUS.md (shipped vs planned), store-listing.md (ASC + Play copy),
-                    COMMUNITY_FEATURES.md (the removed login/community layer)
+                    STATUS.md (shipped vs planned), store-listing.md (ASC + Play copy)
 ```
 
 ## Media strategy
@@ -227,12 +223,6 @@ regenerates the require map Metro uses to load transcripts lazily.
 
 Transcripts are raw Whisper output with automatic name fixes only. They are not proofread, and the
 app says so under each transcript.
-
-## Community features (removed)
-
-There is no login, no comments, no questions and no cloud sync in the app, and no code for them in
-the bundle. See [docs/COMMUNITY_FEATURES.md](docs/COMMUNITY_FEATURES.md) for what was removed, why,
-and the requirements for bringing it back.
 
 ## Build and release
 

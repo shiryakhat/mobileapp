@@ -35,9 +35,8 @@ npm version patch ──► git push --follow-tags ──► .github/workflows/r
 | `scripts/asc-prepare-release.mjs`    | Stages an iOS App Store version (version, "What's New", build) and reports readiness; never submits, see section 6 |
 | `store/whatsnew/<lang>.txt`          | Store release notes ("What's New") for both stores, one file per language                                          |
 
-What the store build contains (and what was removed from it) is tracked in
-[STATUS.md](STATUS.md); the listing copy for App Store Connect and Play is in
-[store-listing.md](store-listing.md).
+What the store build contains is tracked in [STATUS.md](STATUS.md); the listing
+copy for App Store Connect and Play is in [store-listing.md](store-listing.md).
 
 App identifiers: iOS bundle identifier `net.shiryakhat.app`, Android package
 `net.shiryakhat.app`, scheme `shiryakhat`, slug `shiryakhat`.
@@ -62,12 +61,6 @@ Run EAS CLI as `npx eas-cli@latest <command>` (written as `eas` below).
    servers, not on the GitHub runner, so the value must live in the EAS
    `production` environment (the `production` build profile sets
    `"environment": "production"`), created with `eas env:create`.
-
-   The EAS `production` environment must not contain
-   `EXPO_PUBLIC_COMMUNITY_ENABLED`, `EXPO_PUBLIC_SUPABASE_URL` or
-   `EXPO_PUBLIC_SUPABASE_ANON_KEY`. They belonged to the removed community
-   features (see [COMMUNITY_FEATURES.md](COMMUNITY_FEATURES.md)); delete them
-   if `eas env:list --environment production` still shows them.
 
 ### 1.2 Apple (iOS)
 

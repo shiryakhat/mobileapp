@@ -184,11 +184,12 @@ function EpisodeScreen({ episode, startAt, cue, initialPane }: EpisodeScreenProp
 
   const primary = pick(episode.titleFa, episode.titleEn);
   const secondary = other(episode.titleFa, episode.titleEn);
-  // A video surface is only ever shown for an episode that has a video; the
+  // Video mode is only ever on offer for an episode that has a video; the
   // controller never puts an audio-only episode in video mode either.
   const inVideo = isCurrent && episode.hasVideo && mode === 'video';
-  const showVideo = inVideo && engine === 'youtube';
-  const youtubeAudio = isCurrent && engine === 'youtube' && mode === 'audio';
+  // Whenever YouTube is what plays — video mode, or audio mode for an episode
+  // with no audio file to stream — its player is on screen, at full size.
+  const showYoutube = isCurrent && engine === 'youtube';
   // Video mode with the mp4 on disk: the local player instead of the iframe.
   const localVideo = inVideo && engine === 'video' ? localVideoUri(episode.id) : undefined;
   const resumeAt = resumePosition(saved);
@@ -244,8 +245,10 @@ function EpisodeScreen({ episode, startAt, cue, initialPane }: EpisodeScreenProp
 
         {localVideo ? (
           <LocalVideoSurface key={localVideo} uri={localVideo} width={width} />
-        ) : showVideo ? (
-          <YoutubeSurface videoId={episode.youtubeId} width={width} />
+        ) : showYoutube ? (
+          // Keyed by mode: switching Audio / Video starts a fresh player, which
+          // is what the controller expects (it attaches and seeks on mount).
+          <YoutubeSurface key={mode} videoId={episode.youtubeId} width={width} />
         ) : (
           <View
             style={{ flexDirection: 'row', gap: space.md, padding: space.lg, paddingTop: space.sm }}
@@ -273,9 +276,6 @@ function EpisodeScreen({ episode, startAt, cue, initialPane }: EpisodeScreenProp
                 )}
               </Text>
             </View>
-            {youtubeAudio ? (
-              <YoutubeSurface videoId={episode.youtubeId} width={width} hidden />
-            ) : null}
           </View>
         )}
 

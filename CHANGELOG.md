@@ -3,6 +3,11 @@
 User-facing changes to the Shir ya Khat app, newest first. The store "What's New" text for the
 current release is in [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
+## v1.3.8
+
+- Audio-only YouTube episodes now use a visible player instead of an off-screen surface; removed
+  documentation of dormant features. App Store 5.6 compliance.
+
 ## v1.3.7
 
 - Coin flip is now a visible button on the About screen; removed the hidden version-number tap
@@ -11,8 +16,7 @@ current release is in [RELEASE_NOTES.md](RELEASE_NOTES.md).
 ## v1.3.6
 
 - Removed the "Community" section from Settings. The app has no login, comments, questions or
-  cloud sync, and no longer contains any code for them (App Store guideline 5.6). See
-  [docs/COMMUNITY_FEATURES.md](docs/COMMUNITY_FEATURES.md).
+  cloud sync, and no longer contains any code for them (App Store guideline 5.6).
 
 ## v1.3.5
 

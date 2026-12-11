@@ -7,9 +7,8 @@ import { YOUTUBE_BRIDGE_SCRIPT } from '@/player/youtubeBridge';
 
 interface Props {
   videoId: string;
+  /** Width of the player on screen; it is always shown, at 16:9. */
   width: number;
-  /** Render collapsed: sound only (fallback for episodes with no public audio URL). */
-  hidden?: boolean;
 }
 
 /**
@@ -32,8 +31,11 @@ const WEB_VIEW_PROPS = {
  * (`play` / `pause` / `toggle` in the controller) writes for every engine. The
  * library turns a change of that prop into a message to its player page; the
  * injected bridge is what makes the page act on it (see youtubeBridge.ts).
+ *
+ * The player is always rendered on screen at its full size, also when it is
+ * only the audio source of an episode: there is no collapsed or off-screen mode.
  */
-export function YoutubeSurface({ videoId, width, hidden }: Props) {
+export function YoutubeSurface({ videoId, width }: Props) {
   const ref = useRef<YoutubeIframeRef>(null);
   const startRef = useRef<number | undefined>(undefined);
   const playing = usePlayback((s) => s.playing);
@@ -95,14 +97,7 @@ export function YoutubeSurface({ videoId, width, hidden }: Props) {
 
   const height = Math.round((width * 9) / 16);
   return (
-    <View
-      style={
-        hidden
-          ? { height: 1, width: 1, opacity: 0.01, overflow: 'hidden' }
-          : { width, height, backgroundColor: '#000' }
-      }
-      pointerEvents={hidden ? 'none' : 'auto'}
-    >
+    <View testID="youtube-surface" style={{ width, height, backgroundColor: '#000' }}>
       <YoutubePlayer
         ref={ref}
         height={height}

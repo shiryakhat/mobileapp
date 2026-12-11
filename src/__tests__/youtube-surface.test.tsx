@@ -3,7 +3,8 @@
  * When the iframe did not follow a command, the controller asks the surface to
  * send it again: the prop is flipped for one commit and then follows the store.
  */
-import { act, render } from '@testing-library/react-native';
+import { act, render, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { YoutubeSurface } from '@/components/YoutubeSurface';
 import { attachYoutube } from '@/player/controller';
 import { usePlayback } from '@/player/store';
@@ -39,4 +40,13 @@ it('sends a command again by flipping the play prop for one commit', async () =>
 
   await view.unmount();
   jest.useRealTimers();
+});
+
+it('is always on screen at its full 16:9 size: there is no collapsed mode', async () => {
+  const view = await render(<YoutubeSurface videoId="abc" width={320} />);
+  const surface = screen.getByTestId('youtube-surface');
+  const style = StyleSheet.flatten(surface.props.style);
+  expect(style).toEqual({ width: 320, height: 180, backgroundColor: '#000' });
+  expect(surface.props.pointerEvents).toBeUndefined();
+  await view.unmount();
 });
